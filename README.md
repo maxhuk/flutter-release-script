@@ -9,7 +9,7 @@ Drop `release.sh` and `release.config` into your Flutter project root. Edit the 
 ./release.sh
 ```
 
-That's it. The script reads the version from `pubspec.yaml`, resolves changelogs from your What's New file, builds both platforms, uploads to both stores with localized changelogs, submits for review, and git-tags.
+That's it. The script reads the version from `pubspec.yaml`, resolves changelogs from your What's New file, builds both platforms, uploads to both stores with localized changelogs, submits for review (iOS releases automatically once approved), and git-tags.
 
 ## Flags
 

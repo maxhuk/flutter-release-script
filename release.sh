@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-RELEASE_SCRIPT_VERSION="1.4.2"
+RELEASE_SCRIPT_VERSION="1.4.3"
 RELEASE_SCRIPT_REPO="https://raw.githubusercontent.com/maxhuk/flutter-release-script/main/release.sh"
 
 # ═════════════════════════════════════════════════════════════
@@ -955,12 +955,15 @@ upload_ios() {
 
   success "IPA uploaded"
 
+  # deliver applies automatic_release only when it uploads metadata, which the
+  # submit call skips.
   fastlane deliver \
     --app_identifier "$IOS_BUNDLE_ID" \
     --app_version "$VERSION" \
     --skip_binary_upload true \
     --skip_screenshots "$skip_screenshots" \
     --skip_metadata false \
+    --automatic_release true \
     --precheck_include_in_app_purchases false \
     --metadata_path "$metadata_dir" \
     --force true \
@@ -1024,7 +1027,6 @@ else
       --app_identifier "$IOS_BUNDLE_ID" \
       --app_version "$VERSION" \
       --submit_for_review true \
-      --automatic_release false \
       --skip_binary_upload true \
       --skip_screenshots true \
       --skip_metadata true \
